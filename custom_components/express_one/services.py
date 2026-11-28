@@ -132,8 +132,13 @@ def async_setup_services(hass: HomeAssistant) -> None:
             raise ServiceValidationError("Express One is not set up")
         # Remove the parcel from whichever entry tracks it.
         for entry in entries:
-            if (store := _contents_store(entry)) is not None:
-                store.async_set(tracking_code, None)
+            store = _contents_store(entry)
+            if store is None:
+                # Not loaded, but its file still holds the text, which would
+                # come back when the same code is tracked again.
+                store = ContentsStore(hass, entry.entry_id)
+                await store.async_load()
+            store.async_set(tracking_code, None)
             current = entry.options.get(CONF_PARCELS, [])
             kept = [p for p in current if p[CONF_TRACKING_CODE] != tracking_code]
             if len(kept) != len(current):
