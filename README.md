@@ -53,6 +53,7 @@ A custom Home Assistant integration that tracks your [Express One](https://www.e
   account needed. Express One shows no delivery time, weight or sender, so the
   integration has none of those either.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -68,6 +69,7 @@ Restart Home Assistant if it asks you to.
 ### Manual
 
 Copy `custom_components/express_one` into your `config/custom_components/` folder and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
