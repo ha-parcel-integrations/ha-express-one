@@ -63,6 +63,7 @@ def _hu_status(*codes: str) -> list[ParcelStatus | None]:
         ("INB", ParcelStatus.IN_TRANSIT),
         ("OUB", ParcelStatus.IN_TRANSIT),
         ("DEP", ParcelStatus.IN_TRANSIT),
+        ("T02", ParcelStatus.IN_TRANSIT),
         ("OFD", ParcelStatus.OUT_FOR_DELIVERY),
         ("S07", ParcelStatus.AT_PICKUP_POINT),
         ("E12", ParcelStatus.PROBLEM),
